@@ -3,12 +3,12 @@
 // To regenerate, run: prisma contract emit
 import type {
   CodecTypes as PgTypes,
-  ParameterizedOutputTypesForTypeParams as PgParameterizedOutputTypes,
+  Numeric,
+  TimestampString,
 } from '@prisma/orm-postgres/target/codec-types';
 import type { QueryOperationTypes as PgTargetQueryOps } from '@prisma/orm-postgres/target/operation-types';
 
 import type {
-  ColumnTypesFromStorage,
   ContractWithTypeMaps,
   RelationKeys,
   TypeMaps as TypeMapsType,
@@ -16,18 +16,17 @@ import type {
 import type {
   Contract as ContractType,
   ExecutionHashBase,
-  FieldTypesFromDomain,
   NamespaceId,
   ProfileHashBase,
   StorageHashBase,
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'8401a83f152166a9c166d2af074e9ac52e0d23e4c6b0868f88ede481ba5f9cb3'>;
+  StorageHashBase<'116ee7cbc428e6e1efed41d68e50e0b5c36ae69dcef8899f402fc7357e42afcc'>;
 export type ExecutionHash =
-  ExecutionHashBase<'32986cbbbe149b3c33b9583829e7ba1c725889b2ed9e0a00470215b003e7e268'>;
+  ExecutionHashBase<'074927cbf7773f8d40b1125b237239614b05b25aeffb7b40c5c229b057e7bc39'>;
 export type ProfileHash =
-  ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
+  ProfileHashBase<'16d150e74372e3cf7b4a7f9529b3d447f58d14ff782342b443a20ac064fa1432'>;
 
 export type CodecTypes = PgTypes;
 export type LaneCodecTypes = CodecTypes;
@@ -236,50 +235,79 @@ type DefaultLiteralValue<CodecId extends string, Encoded> = CodecId extends keyo
     ? Encoded
     : CodecTypes[CodecId]['json']
   : Encoded;
-type ParameterizedOutputTypeFunctions = PgParameterizedOutputTypes;
 
-type FieldTypeOverrides = {};
-export type FieldOutputTypes = FieldTypesFromDomain<
-  ContractBase['domain']['namespaces'],
-  CodecTypes,
-  ParameterizedOutputTypeFunctions,
-  FieldTypeOverrides,
-  'output'
->;
-export type FieldInputTypes = FieldTypesFromDomain<
-  ContractBase['domain']['namespaces'],
-  CodecTypes,
-  ParameterizedOutputTypeFunctions,
-  FieldTypeOverrides,
-  'input'
->;
-type ColumnTypeOverrides = {};
-export type StorageColumnTypes = ColumnTypesFromStorage<
-  ContractBase['storage'],
-  CodecTypes,
-  ParameterizedOutputTypeFunctions,
-  ColumnTypeOverrides,
-  'output'
->;
-export type StorageColumnInputTypes = ColumnTypesFromStorage<
-  ContractBase['storage'],
-  CodecTypes,
-  ParameterizedOutputTypeFunctions,
-  ColumnTypeOverrides,
-  'input'
->;
+export type FieldOutputTypes = {
+  readonly public: {
+    readonly Product: {
+      readonly createdAt: TimestampString<3>;
+      readonly id: CodecTypes['pg/text@1']['output'];
+      readonly lowStockAt: CodecTypes['pg/int4@1']['output'] | null;
+      readonly name: CodecTypes['pg/text@1']['output'];
+      readonly price: Numeric<12, 2>;
+      readonly quantity: CodecTypes['pg/int4@1']['output'];
+      readonly sku: CodecTypes['pg/text@1']['output'] | null;
+      readonly updatedAt: TimestampString<3>;
+      readonly userId: CodecTypes['pg/text@1']['output'];
+    };
+  };
+};
+export type FieldInputTypes = {
+  readonly public: {
+    readonly Product: {
+      readonly createdAt: CodecTypes['pg/timestamp-string@1']['input'];
+      readonly id: CodecTypes['pg/text@1']['input'];
+      readonly lowStockAt: CodecTypes['pg/int4@1']['input'] | null;
+      readonly name: CodecTypes['pg/text@1']['input'];
+      readonly price: CodecTypes['pg/numeric@1']['input'];
+      readonly quantity: CodecTypes['pg/int4@1']['input'];
+      readonly sku: CodecTypes['pg/text@1']['input'] | null;
+      readonly updatedAt: CodecTypes['pg/timestamp-string@1']['input'];
+      readonly userId: CodecTypes['pg/text@1']['input'];
+    };
+  };
+};
+export type StorageColumnTypes = {
+  readonly public: {
+    readonly Product: {
+      readonly createdAt: TimestampString<3>;
+      readonly id: CodecTypes['pg/text@1']['output'];
+      readonly lowStockAt: CodecTypes['pg/int4@1']['output'] | null;
+      readonly name: CodecTypes['pg/text@1']['output'];
+      readonly price: Numeric<12, 2>;
+      readonly quantity: CodecTypes['pg/int4@1']['output'];
+      readonly sku: CodecTypes['pg/text@1']['output'] | null;
+      readonly updatedAt: TimestampString<3>;
+      readonly userId: CodecTypes['pg/text@1']['output'];
+    };
+  };
+};
+export type StorageColumnInputTypes = {
+  readonly public: {
+    readonly Product: {
+      readonly createdAt: CodecTypes['pg/timestamp-string@1']['input'];
+      readonly id: CodecTypes['pg/text@1']['input'];
+      readonly lowStockAt: CodecTypes['pg/int4@1']['input'] | null;
+      readonly name: CodecTypes['pg/text@1']['input'];
+      readonly price: CodecTypes['pg/numeric@1']['input'];
+      readonly quantity: CodecTypes['pg/int4@1']['input'];
+      readonly sku: CodecTypes['pg/text@1']['input'] | null;
+      readonly updatedAt: CodecTypes['pg/timestamp-string@1']['input'];
+      readonly userId: CodecTypes['pg/text@1']['input'];
+    };
+  };
+};
 
 export namespace Models {
   export type public_Product = {
-    createdAt: FieldOutputTypes['public']['Product']['createdAt'];
-    id: FieldOutputTypes['public']['Product']['id'];
-    lowStockAt: FieldOutputTypes['public']['Product']['lowStockAt'];
-    name: FieldOutputTypes['public']['Product']['name'];
-    price: FieldOutputTypes['public']['Product']['price'];
-    quantity: FieldOutputTypes['public']['Product']['quantity'];
-    sku: FieldOutputTypes['public']['Product']['sku'];
-    updatedAt: FieldOutputTypes['public']['Product']['updatedAt'];
-    userId: FieldOutputTypes['public']['Product']['userId'];
+    createdAt: TimestampString<3>;
+    id: CodecTypes['pg/text@1']['output'];
+    lowStockAt: CodecTypes['pg/int4@1']['output'] | null;
+    name: CodecTypes['pg/text@1']['output'];
+    price: Numeric<12, 2>;
+    quantity: CodecTypes['pg/int4@1']['output'];
+    sku: CodecTypes['pg/text@1']['output'] | null;
+    updatedAt: TimestampString<3>;
+    userId: CodecTypes['pg/text@1']['output'];
     readonly [RelationKeys]?: never;
   };
 }
@@ -382,14 +410,14 @@ type ContractBase = Omit<
                   readonly unique: false;
                 },
                 {
+                  readonly name: 'Product_sku_key';
+                  readonly columns: readonly ['sku'];
+                  readonly unique: true;
+                },
+                {
                   readonly name: 'Product_userId_name_idx';
                   readonly columns: readonly ['userId', 'name'];
                   readonly unique: false;
-                },
-                {
-                  readonly name: 'Product_userId_sku_key';
-                  readonly columns: readonly ['userId', 'sku'];
-                  readonly unique: true;
                 },
               ];
               foreignKeys: readonly [];
@@ -483,33 +511,23 @@ type ContractBase = Omit<
       };
     };
   };
-  readonly capabilities: {
-    readonly postgres: {
-      readonly distinctOn: true;
-      readonly forKeyShare: true;
-      readonly forNoKeyUpdate: true;
-      readonly jsonAgg: true;
-      readonly lateral: true;
-      readonly limit: true;
-      readonly orderBy: true;
-      readonly returning: true;
-    };
-    readonly sql: {
-      readonly checkConstraint: true;
-      readonly defaultInInsert: true;
-      readonly enums: true;
-      readonly forShare: true;
-      readonly forUpdate: true;
-      readonly insertOnConflictSkip: true;
-      readonly insertOnConflictWithoutTarget: true;
-      readonly lateral: true;
-      readonly lockNowait: true;
-      readonly lockOf: true;
-      readonly lockSkipLocked: true;
-      readonly returning: true;
-      readonly scalarList: true;
-    };
-  };
+  readonly requiredCapabilities: readonly (
+    | 'db.checkConstraint'
+    | 'db.defaultInInsert'
+    | 'db.distinctOn'
+    | 'db.forKeyShare'
+    | 'db.forNoKeyUpdate'
+    | 'db.forShare'
+    | 'db.forUpdate'
+    | 'db.insertOnConflictSkip'
+    | 'db.insertOnConflictWithoutTarget'
+    | 'db.lateral'
+    | 'db.lockNowait'
+    | 'db.lockOf'
+    | 'db.lockSkipLocked'
+    | 'db.returning'
+    | 'db.scalarList'
+  )[];
   readonly extensions: {};
   readonly execution: {
     readonly executionHash: ExecutionHash;
@@ -524,8 +542,8 @@ type ContractBase = Omit<
           };
         },
         {
-          readonly onCreate: { readonly id: 'timestampStringNow'; readonly kind: 'generator' };
-          readonly onUpdate: { readonly id: 'timestampStringNow'; readonly kind: 'generator' };
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
             readonly entry: 'Product';
             readonly field: 'updatedAt';

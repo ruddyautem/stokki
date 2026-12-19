@@ -33,9 +33,7 @@
       {
         "description": "ensure table \"Product\" does not exist",
         "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
-        "params": [
-          "\"public\".\"Product\""
-        ],
+        "params": ["\"public\".\"Product\""],
         "expectation": {
           "expects": "absent",
           "object": "table \"Product\""
@@ -53,11 +51,7 @@
       {
         "description": "verify table \"Product\" exists",
         "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
-        "params": [
-          "\"public\".\"Product\"",
-          "r",
-          "p"
-        ],
+        "params": ["\"public\".\"Product\"", "r", "p"],
         "expectation": {
           "expects": "present",
           "object": "table \"Product\""
@@ -82,9 +76,7 @@
       {
         "description": "ensure index \"Product_createdAt_idx\" does not exist",
         "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
-        "params": [
-          "\"public\".\"Product_createdAt_idx\""
-        ],
+        "params": ["\"public\".\"Product_createdAt_idx\""],
         "expectation": {
           "expects": "absent",
           "object": "index \"Product_createdAt_idx\""
@@ -130,9 +122,7 @@
       {
         "description": "ensure index \"Product_sku_key\" does not exist",
         "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
-        "params": [
-          "\"public\".\"Product_sku_key\""
-        ],
+        "params": ["\"public\".\"Product_sku_key\""],
         "expectation": {
           "expects": "absent",
           "object": "index \"Product_sku_key\""
@@ -178,9 +168,7 @@
       {
         "description": "ensure index \"Product_userId_name_idx\" does not exist",
         "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
-        "params": [
-          "\"public\".\"Product_userId_name_idx\""
-        ],
+        "params": ["\"public\".\"Product_userId_name_idx\""],
         "expectation": {
           "expects": "absent",
           "object": "index \"Product_userId_name_idx\""
