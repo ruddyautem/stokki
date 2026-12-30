@@ -1,13 +1,18 @@
 // use prisma-8
 // Equivalent of the existing Prisma 7 Product schema. The database is not changed by emitting this contract.
 
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
 namespace public {
   model Product {
     id         String                                                    @id @onCreate(cuid(2))
     userId     String
     name       String
     sku        String?
-    price      Numeric(12, 2)
+    price      NumericString(12, 2)
     quantity   Int                                                       @default(0)
     lowStockAt Int?
     createdAt  TimestampString(3)                                        @default(now())
