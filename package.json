@@ -14,7 +14,7 @@
   "dependencies": {
     "@prisma/orm-postgres": "8.0.1",
     "@stackframe/stack": "^2.8.108",
-    "lucide-react": "1.97.0",
+    "lucide-react": "1.98.0",
     "next": "16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -31,7 +31,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
-    "prisma": "8.0.1",
+    "prisma": "8.0.2",
     "tailwindcss": "4.3.5",
     "typescript": "^6.0.3"
   }
